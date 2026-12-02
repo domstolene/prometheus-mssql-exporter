@@ -1,8 +1,11 @@
-FROM node:24.16.0-alpine
+FROM node:24.23.0-alpine
 
 LABEL maintainer="Pierre Awaragi <pierre@awaragi.com>"
 
-ENV NODE_ENV=production
+ENV NODE_ENV=production \
+    NODE_USE_SYSTEM_CA=1
+
+RUN apk add --no-cache --upgrade ca-certificates ca-certificates-bundle
 
 # Change directory so that our commands run inside this new directory
 WORKDIR /usr/src/app
